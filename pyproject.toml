@@ -71,7 +71,8 @@ testpaths = ["coldfront_billing/tests"]
 
 [dependency-groups]
 dev = [
-    "pre-commit",
+    # Not on 3.10: pre-commit needs filelock, whose fixed releases need 3.11+
+    "pre-commit; python_version >= '3.11'",
     "ruff",
     "pytest",
     "pytest-django",
