@@ -25,7 +25,7 @@ class CostCenterAssignmentForm(forms.Form):
             raise forms.ValidationError("Invalid project ID.")
         return project_id
 
-    def clean_assignments(self) -> List[dict[str, Any]]:
+    def clean_assignments(self) -> List[dict[str, Any]]:  # noqa: C901 - a straight run of validation guards
         json_string = self.cleaned_data["assignments"]
 
         try:
