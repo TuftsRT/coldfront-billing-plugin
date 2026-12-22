@@ -52,7 +52,7 @@ def missing_billing_code_report(username: str = None, username_exact: bool = Fal
     return {"missing_billing_code": missing_billing_code, "total_cost": round(total_cost, 2), "month": month}
 
 
-def get_cost_previews(username=None, billing_code=None, username_exact: bool = False):
+def get_cost_previews(username=None, billing_code=None, username_exact: bool = False):  # noqa: C901 - to split: build the queryset by adding filters
     """
     get info about costs based on current billing allocations for all projects with a given billing code and/or owned by a given user.
     """

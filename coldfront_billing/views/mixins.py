@@ -75,7 +75,7 @@ class BillingListViewStateMixin(ListViewStateMixin):
         "status": "status__name",
     }
 
-    def get_object_ordering(self) -> tuple[Callable, bool]:
+    def get_object_ordering(self) -> tuple[Callable, bool]:  # noqa: C901 - a match over the sort columns
         """Used for sorting BillingAllocation objects - not DB"""
         order_by = self.request_get.get("order_by", "id")
         direction = self.request_get.get("direction", "asc")

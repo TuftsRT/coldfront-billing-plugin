@@ -96,7 +96,7 @@ class NoCostQuotaAllotment(models.Model):
             models.CheckConstraint(check=models.Q(amount_tb__gte=Decimal("0.000")), name="amount_tb_must_be_positive"),
         ]
 
-    def clean(self):
+    def clean(self):  # noqa: C901 - to split: one TB/GB helper, one method per check
         if self.no_cost_quota_id and self.allocation_id:
             user = self.no_cost_quota.user
             project = self.allocation.project
